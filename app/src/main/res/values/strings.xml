@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Match_mind</string>
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Sign in to continue your game progress</string>
+    <string name="email_hint">Email</string>
+    <string name="password_hint">Password</string>
+    <string name="login_button">Log in</string>
+    <string name="login_success">Login successful</string>
+</resources>
