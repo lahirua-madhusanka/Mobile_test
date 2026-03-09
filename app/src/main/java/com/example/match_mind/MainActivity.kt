@@ -1,7 +1,9 @@
 package com.example.match_mind
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
@@ -15,6 +17,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var emailEditText: TextInputEditText
     private lateinit var passwordEditText: TextInputEditText
     private lateinit var loginButton: Button
+    private lateinit var registerLink: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -25,6 +28,7 @@ class MainActivity : AppCompatActivity() {
         emailEditText = findViewById(R.id.emailEditText)
         passwordEditText = findViewById(R.id.passwordEditText)
         loginButton = findViewById(R.id.loginButton)
+        registerLink = findViewById(R.id.registerLink)
 
         emailEditText.doAfterTextChanged {
             emailInputLayout.error = null
@@ -38,6 +42,11 @@ class MainActivity : AppCompatActivity() {
 
         loginButton.setOnClickListener {
             submitLogin()
+        }
+
+        registerLink.setOnClickListener {
+            val intent = Intent(this, RegisterActivity::class.java)
+            startActivity(intent)
         }
 
         updateButtonState()
@@ -62,4 +71,3 @@ class MainActivity : AppCompatActivity() {
         loginButton.isEnabled = hasEmail && hasPassword
     }
 }
-
